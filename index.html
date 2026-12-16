@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iFanboy Booksplode</title>
+<link rel="alternate" type="application/rss+xml" title="iFanboy Booksplode" href="feed.xml">
+<link rel="icon" href="cover.jpg">
+<style>
+  body { margin: 0; background: #fff5da; color: #111b32; font: 1.1rem/1.45 system-ui, sans-serif; }
+  main { max-width: 26rem; margin: 0 auto; padding: 6vh 1.5rem; text-align: center; }
+  img { width: min(100%, 41vh); height: auto; border-radius: 6%; }
+  h1 { font-size: 2rem; margin: .6em 0 .2em; letter-spacing: -.04em; }
+  p { margin: .5em 0 1em; }
+  a { color: inherit; text-underline-offset: .18em; }
+  button { font: inherit; font-weight: bold; color: #fff5da; background: #111b32; padding: .7em 1.2em; border: 0; border-radius: .45em; cursor: pointer; }
+  button:hover { background: #29385a; }
+  footer { font-size: .9rem; margin-top: 2rem; }
+</style>
+<main>
+  <img src="cover.jpg" width="400" height="400" alt="Booksplode">
+  <h1>iFanboy Booksplode</h1>
+  <p>Copy the <a id="feed" href="feed.xml">RSS feed</a> and paste it into your podcast app's option to follow a show by URL.</p>
+  <button type="button" aria-live="polite">Copy feed URL</button>
+  <footer>Unofficial feed. All episodes come from <a href="https://ifanboy.com/">iFanboy</a>.</footer>
+</main>
+<script>
+  const button = document.querySelector('button')
+  button.onclick = async () => {
+    const url = document.getElementById('feed').href
+    try {
+      await navigator.clipboard.writeText(url)
+      button.textContent = 'Copied!'
+      setTimeout(() => button.textContent = 'Copy feed URL', 2500)
+    } catch {
+      window.prompt('Copy this feed URL', url)
+    }
+  }
+</script>
+</html>
